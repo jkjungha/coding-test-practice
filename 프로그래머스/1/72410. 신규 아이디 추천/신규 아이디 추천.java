@@ -22,9 +22,7 @@ class Solution {
         //6단계
         if(new_id.length() >= 16){
             new_id = new_id.substring(0,15);
-            if(new_id.endsWith(".")){
-                new_id = new_id.substring(0,14);
-            }
+            new_id = new_id.replaceAll("\\.$", "");
         }
         //7단계 
         if(new_id.length() <= 2){
