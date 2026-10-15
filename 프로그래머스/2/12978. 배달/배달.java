@@ -7,6 +7,7 @@ class Solution {
         int answer = 0;
         map = new HashMap<>();
         dist = new int[N+1];
+        PriorityQueue<int[]> pq = new PriorityQueue<>((a,b) -> a[1] - b[1]);
 
         //거리간 시간 저장
         for(int i=0;i<road.length;i++){
@@ -22,7 +23,26 @@ class Solution {
         
         //다익스트라 적용
         dist[1] = 0;
-        dfs(1, 0);
+        pq.offer(new int[]{1,0});
+        
+        while(!pq.isEmpty()){
+            int[] node = pq.poll();
+            int curNode = node[0];
+            int leastDist = node[1];
+            
+            if(leastDist > dist[curNode]) continue;
+            
+            for(int[] dot : map.getOrDefault(curNode, new ArrayList<>())){
+                int nextNode = dot[0];
+                int shortDist = dot[1];
+                if(dist[nextNode] > leastDist + shortDist){
+                    dist[nextNode] = leastDist + shortDist;
+                    pq.offer(new int[]{nextNode, dist[nextNode]});
+                }
+            }
+                        
+        }
+        
         
         //시간 체크
         for(int i=1;i<=N;i++){
@@ -34,19 +54,4 @@ class Solution {
         return answer;
     }
     
-    void dfs(int cur, int beforeDist){
-        
-        for(int[] node : map.getOrDefault(cur, new ArrayList<>())){
-            int other = node[0];
-            int shortDist = node[1];
-            
-            if(dist[other] > beforeDist + shortDist){
-                dist[other] = beforeDist + shortDist;
-            }else{
-                continue;
-            }
-            
-            dfs(other, dist[other]);
-        }
-    }
 }
