@@ -1,18 +1,31 @@
+import java.util.*;
+
 class Solution {
     public int[] solution(int[] prices) {
-        int[] answer = new int[prices.length];
+        int n = prices.length;
+        int[] answer = new int[n];
         
-        for(int i=0;i<prices.length;i++){
+        Deque<Integer> stack = new ArrayDeque<>();
+        
+        
+        for(int i=0;i<n;i++){
             int cur = prices[i];
-            int time = 0;
-            for(int j=i+1;j<prices.length;j++){
-                int next = prices[j];
-                time++;
-                if(cur > next){
+            
+            while(!stack.isEmpty()){
+                int idx = stack.peek();
+                if(prices[idx] > cur){
+                    int j = stack.pop();
+                    answer[j] = i - j;
+                }else{
                     break;
                 }
             }
-            answer[i] = time;
+            stack.push(i);
+        }
+        
+        while(!stack.isEmpty()){
+            int idx = stack.pop();
+            answer[idx] = (n-1) - idx;
         }
         
         return answer;
