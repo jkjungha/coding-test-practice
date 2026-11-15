@@ -3,6 +3,7 @@ import java.util.*;
 class Solution {
     public int solution(String s) {
         int answer = 0;
+        Map<Character, Character> map = Map.of(')', '(', ']', '[', '}', '{');
         
         for(int i=0;i<s.length();i++){
             Deque<Character> stack = new ArrayDeque<>();
@@ -12,11 +13,7 @@ class Solution {
                 char c = str.charAt(j);
                 if(c == '(' || c == '[' || c == '{'){
                     stack.push(c);
-                }else if(c == ')' && !stack.isEmpty() && stack.peek() == '(') {
-                    stack.pop();
-                }else if(c == ']' && !stack.isEmpty() && stack.peek() == '[') {
-                    stack.pop();
-                }else if(c == '}' && !stack.isEmpty() && stack.peek() == '{') {
+                }else if(!stack.isEmpty() && stack.peek().equals(map.get(c))) {
                     stack.pop();
                 }else{
                     b = false;
@@ -27,8 +24,6 @@ class Solution {
                 answer++;
             }
         }
-        
-        
         
         return answer;
     }
